@@ -1,0 +1,9 @@
+# One-click deploy on Render (New > Blueprint > pick this repo).
+# One instance on purpose: state lives in memory, so every call must reach the same process.
+services:
+  - type: web
+    name: alcovia-tools
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: true
