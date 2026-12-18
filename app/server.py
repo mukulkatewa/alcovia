@@ -4,6 +4,7 @@
   POST /tools/<tool_name>   call a tool
   POST /reset               restore the original data and clear the action log
   GET  /health              liveness check
+  GET  /                    short index of the endpoints (for people opening the link)
 """
 
 import json
@@ -20,6 +21,22 @@ ROOT = Path(__file__).resolve().parent.parent
 MAX_BODY = 64 * 1024
 
 
+INDEX = {
+    "service": "Alcovia assistant tool layer",
+    "endpoints": {
+        "GET /tools": "the eight tools, with descriptions and JSON schemas",
+        "POST /tools/<tool_name>": "call a tool: {\"caller_id\", \"role\", \"args\"}",
+        "POST /reset": "restore the original data and clear the action log",
+        "GET /health": "liveness check",
+    },
+    "example": {
+        "request": "POST /tools/list_students",
+        "body": {"caller_id": "P001", "role": "parent", "args": {}},
+    },
+    "source": "https://github.com/mukulkatewa/alcovia",
+}
+
+
 def ok(data) -> tuple[int, dict]:
     return 200, {"ok": True, "data": data}
 
@@ -34,6 +51,8 @@ def handle(store: Store, method: str, path: str, raw_body: bytes) -> tuple[int, 
     try:
         if path == "/tools" and method == "GET":
             return ok({"tools": describe_tools()})
+        if path == "/" and method == "GET":
+            return ok(INDEX)
         if path == "/health" and method == "GET":
             return ok({"status": "up", "now": store.now.isoformat()})
         if path == "/reset" and method == "POST":

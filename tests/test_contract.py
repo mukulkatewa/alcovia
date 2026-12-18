@@ -63,6 +63,11 @@ def test_missing_args_is_treated_as_empty(raw):
     assert [s["student_id"] for s in data(body)["students"]] == ["ST001"]
 
 
+def test_root_lists_the_endpoints_for_people_opening_the_link(raw):
+    status, body = raw("GET", "/")
+    assert status == 200 and "POST /tools/<tool_name>" in data(body)["endpoints"]
+
+
 def test_unknown_endpoint_and_wrong_method_use_the_envelope(raw):
     error(raw("GET", "/nope")[1], "not_found")
     error(raw("GET", "/tools/list_students")[1], "invalid_request")

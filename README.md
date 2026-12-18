@@ -2,9 +2,9 @@
 
 ```bash
 python3 -m app        # Python 3.10+, no dependencies. Serves http://0.0.0.0:8000 (PORT=, HOST= to change)
-pip install -r requirements-dev.txt && python3 -m pytest     # 368 tests, about 2 s
+pip install -r requirements-dev.txt && python3 -m pytest     # 369 tests, about 2 s
 ```
-Or `docker build -t alcovia . && docker run -p 8000:8000 alcovia`. "Now" comes from `data/meta.json`. The data files are never modified: actions go to `actions_log.jsonl`, and `POST /reset` reloads the data and empties the log.
+**Live:** https://alcovia-tools-9ukg.onrender.com (Render free tier: the first call after 15 idle minutes takes about 30–60 s, and a restart starts from the original data). Or `docker build -t alcovia . && docker run -p 8000:8000 alcovia`. "Now" comes from `data/meta.json`. The data files are never modified: actions go to `actions_log.jsonl`, and `POST /reset` reloads the data and empties the log.
 
 ## Design
 - **One gate for every call** (`registry.call_tool`): authenticate → validate args against the schema published in `GET /tools` → authorize the student or session → run the tool. All access rules are in `auth.py`. A teen sees only themselves, a parent sees their linked children, a coach sees their assigned students. A link must exist on **both** sides of the data, so drift fails closed.
